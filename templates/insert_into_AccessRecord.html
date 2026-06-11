@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+      <center>
+
+        <h1> insert into AccessRecord </h1>
+
+        <form action="" method="POST">
+            {% csrf_token %}
+
+            <!-- <input type="text" placeholder="Enter the name" name="nn">
+            <br>
+            <input type="text" placeholder="Enter your author" name="an">
+            <br>
+            <input type="date" name="dn">
+            <br>
+            <input type="submit"> -->
+
+            <label for="nn">Select your Name</label>
+            <select name="nn" id="nn">
+                {% for WO in AWO %}
+                <option value="{{WO.id}}">{{WO.name}}</option>
+                {% endfor %}
+            </select>
+            <br>
+            <label for="an">Enter Author name</label>
+            <input type="text" placeholder="Enter your author" name="an">
+            <br>
+            <input type="date" name="dn">
+            <br>
+            <input type="submit">
+ 
+        </form>
+    </center>         
+</body>
+</html>

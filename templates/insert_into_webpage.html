@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+
+        <h1> insert into webpage </h1>
+
+        <form action="" method="POST">
+            {% csrf_token %}
+
+            <!-- <input type="text" placeholder="Enter the Topic" name="tn">
+            <br>
+            <input type="text" placeholder="Enter your Name" name="nn">
+            <br>
+            <input type="url" placeholder="Enter your URL" name="un">
+            <br>
+            <input type="email" placeholder="Enter your Email" name="en">
+            <br>
+            <input type="submit"> -->
+            <label for="tn">select topic name</label>
+            <select name="tn" id="tn">
+                {% for TO in ATO %}
+                    <option value="{{TO.topic_name}}">{{TO.topic_name}}</option>
+                {% endfor %}
+            </select>
+            <br>
+            <label for="nn">Enter your Name</label>
+            <input type="text" placeholder="Enter your Name" name="nn">
+            <br>
+            <label for="un"> Enter your URL</label>
+            <input type="url" placeholder="Enter your URL" name="un">
+            <br>
+            <label for="en"> Enter your Email</label>
+            <input type="email" placeholder="Enter your Email" name="en">
+            <br>
+            <input type="submit">
+
+        </form>
+    </center>         
+    
+</body>
+</html>    
